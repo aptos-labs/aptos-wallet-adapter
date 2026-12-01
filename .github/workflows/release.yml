@@ -8,14 +8,15 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   version-pr:
     name: Update Version Packages PR
     runs-on: ubuntu-latest
+    # Scoped per job rather than workflow-wide so a stage-publish job waiting on
+    # npm-publish environment approval does not block subsequent Version PR runs.
+    concurrency:
+      group: ${{ github.workflow }}-version-pr-${{ github.ref }}
+      cancel-in-progress: false
     permissions:
       contents: write
       pull-requests: write
@@ -231,6 +232,9 @@ jobs:
     needs: build-packages
     runs-on: ubuntu-latest
     environment: npm-publish
+    concurrency:
+      group: ${{ github.workflow }}-stage-publish-${{ github.ref }}
+      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write # Required for npm OIDC trusted publishers + provenance
@@ -300,7 +304,7 @@ jobs:
                 // only explicit npm/pnpm registry conflict diagnostics (avoiding bare `409` or
                 // `already exists`, which can appear in stack traces or filesystem errors).
                 const isRegistryConflict =
-                  /\bERR_PNPM_FETCH_409\b|\bEPUBLISHCONFLICT\b|\bHTTP\s+409\b|status(?:\s+code)?\s+409\b|cannot publish over the previously published versions|already staged\b/i.test(
+                  /\bERR_PNPM_FETCH_409\b|\bEPUBLISHCONFLICT\b|\bE409\b|\bHTTP\s+409\b|\b409\s+Conflict\b|status(?:\s+code)?\s+409\b|cannot publish over (?:the )?previously (?:published|staged) versions?\b|already staged\b/i.test(
                     combined,
                   );
                 if (isRegistryConflict) {
