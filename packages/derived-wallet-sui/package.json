@@ -42,7 +42,7 @@
     "@mysten/wallet-standard": "^0.22.1"
   },
   "peerDependencies": {
-    "@aptos-labs/ts-sdk": "^7.1.0"
+    "@aptos-labs/ts-sdk": "^7.1.0 || ^8.0.0"
   },
   "devDependencies": {
     "@aptos-labs/wallet-adapter-tsconfig": "workspace:*",

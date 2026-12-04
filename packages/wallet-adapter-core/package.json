@@ -55,7 +55,7 @@
     "eventemitter3": "^5.0.4"
   },
   "peerDependencies": {
-    "@aptos-labs/ts-sdk": "^7.5.0"
+    "@aptos-labs/ts-sdk": "^7.5.0 || ^8.0.0"
   },
   "files": [
     "dist",
