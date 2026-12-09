@@ -1,5 +1,14 @@
 # @aptos-labs/wallet-adapter-react
 
+## 10.0.1
+
+### Patch Changes
+
+- 25f61e4: Update dependencies to their latest versions, including Wormhole SDK 6, `@mysten/sui` 3, antd 6, and React 19 type compatibility.
+- Updated dependencies [b3e2a30]
+- Updated dependencies [64e9c50]
+  - @aptos-labs/wallet-adapter-core@10.1.0
+
 ## 10.0.0
 
 ### Major Changes
