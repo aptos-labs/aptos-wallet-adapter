@@ -53,7 +53,7 @@
     "@aptos-labs/derived-wallet-sui": "workspace:*",
     "@aptos-labs/gas-station-client": "^2.0.3",
     "@aptos-labs/wallet-adapter-core": "workspace:*",
-    "@aptos-labs/wallet-standard": "^2.0.0",
+    "@aptos-labs/wallet-standard": "^2.0.1",
     "@mysten/sui": "3.0.1",
     "@mysten/wallet-standard": "^0.22.1",
     "@solana/spl-token": "^0.4.15",

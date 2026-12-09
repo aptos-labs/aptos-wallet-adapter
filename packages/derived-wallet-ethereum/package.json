@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@aptos-labs/derived-wallet-base": "workspace:^",
-    "@aptos-labs/wallet-standard": "^2.0.0",
+    "@aptos-labs/wallet-standard": "^2.0.1",
     "@wallet-standard/app": "^1.1.1",
     "ethers": "^6.17.0",
     "mipd": "^0.0.7",

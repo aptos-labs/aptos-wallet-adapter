@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@aptos-labs/derived-wallet-base": "workspace:^",
-    "@aptos-labs/wallet-standard": "^2.0.0",
+    "@aptos-labs/wallet-standard": "^2.0.1",
     "@solana/wallet-adapter-base": "^0.9.28",
     "@solana/wallet-standard-util": "^1.2.0",
     "@solana/wallet-standard-wallet-adapter-base": "^1.1.7",
