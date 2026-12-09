@@ -48,8 +48,8 @@ jobs:
       - name: Setup safe-chain (supply-chain guard)
         uses: aptos-labs/actions/aikidosec-safe-chain@38ff090efe9c51a78da0dc0fbe50de5d4b319f77 # main
 
-      - name: Allow first-party @aptos-labs/* through safe-chain age gate
-        run: echo "SAFE_CHAIN_MINIMUM_PACKAGE_AGE_EXCLUSIONS=@aptos-labs/*" >> "$GITHUB_ENV"
+      - name: Allow first-party packages through safe-chain age gate
+        run: echo "SAFE_CHAIN_MINIMUM_PACKAGE_AGE_EXCLUSIONS=@aptos-labs/*,@petra-app/wallet-adapter-plugin" >> "$GITHUB_ENV"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -149,8 +149,8 @@ jobs:
       - name: Setup safe-chain (supply-chain guard)
         uses: aptos-labs/actions/aikidosec-safe-chain@38ff090efe9c51a78da0dc0fbe50de5d4b319f77 # main
 
-      - name: Allow first-party @aptos-labs/* through safe-chain age gate
-        run: echo "SAFE_CHAIN_MINIMUM_PACKAGE_AGE_EXCLUSIONS=@aptos-labs/*" >> "$GITHUB_ENV"
+      - name: Allow first-party packages through safe-chain age gate
+        run: echo "SAFE_CHAIN_MINIMUM_PACKAGE_AGE_EXCLUSIONS=@aptos-labs/*,@petra-app/wallet-adapter-plugin" >> "$GITHUB_ENV"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
