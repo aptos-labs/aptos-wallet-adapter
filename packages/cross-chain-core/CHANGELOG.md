@@ -1,5 +1,25 @@
 # @aptos-labs/cross-chain-core
 
+## 7.1.0
+
+### Minor Changes
+
+- 64e9c50: Support `@aptos-labs/ts-sdk` `^8.0.0` alongside `7.x` in `peerDependencies`.
+  
+  See the [ts-sdk 8.0 upgrade guide](https://github.com/aptos-labs/aptos-ts-sdk/blob/main/upgrade-guides/UPGRADE_GUIDE_8.0.0.md) for details on `@aptos-labs/ts-sdk` v8.
+
+### Patch Changes
+
+- b3e2a30: Bump `@aptos-labs/wallet-standard` to `^2.0.1` (and `@petra-app/wallet-adapter-plugin` to `^1.1.0` in `@aptos-labs/wallet-adapter-core`) for `@aptos-labs/ts-sdk` v8 peer compatibility.
+- 25f61e4: Update dependencies to their latest versions, including Wormhole SDK 6, `@mysten/sui` 3, antd 6, and React 19 type compatibility.
+- Updated dependencies [b3e2a30]
+- Updated dependencies [25f61e4]
+- Updated dependencies [64e9c50]
+  - @aptos-labs/wallet-adapter-core@10.1.0
+  - @aptos-labs/derived-wallet-ethereum@1.1.0
+  - @aptos-labs/derived-wallet-solana@1.1.0
+  - @aptos-labs/derived-wallet-sui@1.1.0
+
 ## 7.0.1
 
 ### Patch Changes
