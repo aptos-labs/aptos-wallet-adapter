@@ -102,6 +102,5 @@ audit:
 minimumReleaseAge: 2880
 minimumReleaseAgeExclude:
   - "@aptos-labs/*"
-  # First-party Petra Web plugin (aptos-labs/wallet), published 2026-12-08T00:18:33Z
-  # via GitHub Actions OIDC; clears the 48h gate at 2026-12-10T00:18:34Z.
-  - "@petra-app/wallet-adapter-plugin@1.1.0"
+  # First-party Petra Web plugin (aptos-labs/wallet), published by aptos-labs via GitHub Actions OIDC.
+  - "@petra-app/wallet-adapter-plugin"
