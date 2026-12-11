@@ -14,7 +14,7 @@
     "@aptos-labs/derived-wallet-solana": "workspace:^",
     "@aptos-labs/derived-wallet-sui": "workspace:^",
     "@aptos-labs/gas-station-client": "^2.0.3",
-    "@aptos-labs/ts-sdk": "^8.0.0",
+    "@aptos-labs/ts-sdk": "^8.0.2",
     "@aptos-labs/wallet-adapter-core": "workspace:*",
     "@aptos-labs/wallet-adapter-mui-design": "workspace:*",
     "@aptos-labs/wallet-adapter-react": "workspace:*",

@@ -37,7 +37,7 @@
     "@aptos-labs/wallet-standard": "^2.0.1"
   },
   "peerDependencies": {
-    "@aptos-labs/ts-sdk": "^8.0.0"
+    "@aptos-labs/ts-sdk": "^8.0.2"
   },
   "devDependencies": {
     "@aptos-labs/wallet-adapter-tsconfig": "workspace:*",

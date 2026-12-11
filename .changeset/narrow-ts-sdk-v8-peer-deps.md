@@ -4,6 +4,7 @@
 "@aptos-labs/derived-wallet-ethereum": minor
 "@aptos-labs/derived-wallet-solana": minor
 "@aptos-labs/derived-wallet-sui": minor
+"@aptos-labs/wallet-adapter-core": minor
 ---
 
-Narrow `@aptos-labs/ts-sdk` peer dependency range from `^7.1.0 || ^8.0.0` to `^8.0.0`.
+Require `@aptos-labs/ts-sdk` `^8.0.2` in `peerDependencies` across all packages.
