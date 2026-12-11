@@ -74,7 +74,7 @@
     "tweetnacl": "^1.0.3"
   },
   "peerDependencies": {
-    "@aptos-labs/ts-sdk": "^7.1.0 || ^8.0.0"
+    "@aptos-labs/ts-sdk": "^8.0.0"
   },
   "files": [
     "dist",
