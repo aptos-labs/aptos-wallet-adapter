@@ -1,5 +1,11 @@
 # @aptos-labs/derived-wallet-base
 
+## 1.2.0
+
+### Minor Changes
+
+- 8a7effd: Require `@aptos-labs/ts-sdk` `^8.0.2` in `peerDependencies` across all packages.
+
 ## 1.1.0
 
 ### Minor Changes

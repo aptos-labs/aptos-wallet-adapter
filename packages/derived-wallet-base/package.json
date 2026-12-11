@@ -1,6 +1,6 @@
 {
   "name": "@aptos-labs/derived-wallet-base",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/types/index.d.ts",

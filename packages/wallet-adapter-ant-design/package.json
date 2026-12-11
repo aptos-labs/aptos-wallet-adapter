@@ -1,6 +1,6 @@
 {
   "name": "@aptos-labs/wallet-adapter-ant-design",
-  "version": "7.0.1",
+  "version": "7.0.2",
   "description": "Aptos Wallet Adapter ant-design",
   "type": "module",
   "main": "./dist/index.js",

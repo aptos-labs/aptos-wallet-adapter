@@ -1,5 +1,20 @@
 # @aptos-labs/cross-chain-core
 
+## 7.2.0
+
+### Minor Changes
+
+- 8a7effd: Require `@aptos-labs/ts-sdk` `^8.0.2` in `peerDependencies` across all packages.
+
+### Patch Changes
+
+- Updated dependencies [8a7effd]
+- Updated dependencies [692c55b]
+  - @aptos-labs/derived-wallet-ethereum@1.2.0
+  - @aptos-labs/derived-wallet-solana@1.2.0
+  - @aptos-labs/derived-wallet-sui@1.2.0
+  - @aptos-labs/wallet-adapter-core@10.2.0
+
 ## 7.1.0
 
 ### Minor Changes

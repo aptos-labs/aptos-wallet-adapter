@@ -1,5 +1,19 @@
 # @aptos-labs/wallet-adapter-react
 
+## 10.1.0
+
+### Minor Changes
+
+- 692c55b: Enable post-quantum SLH-DSA-SHA2-128s (AIP-137) support by default by registering `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` from `@aptos-labs/wallet-adapter-core`'s main entrypoint (automatically inherited by `@aptos-labs/wallet-adapter-react`).
+  
+  Updates `@aptos-labs/wallet-adapter-core`'s `@aptos-labs/ts-sdk` peer dependency to `^8.0.0` since `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` requires `ts-sdk` v8.
+
+### Patch Changes
+
+- Updated dependencies [8a7effd]
+- Updated dependencies [692c55b]
+  - @aptos-labs/wallet-adapter-core@10.2.0
+
 ## 10.0.1
 
 ### Patch Changes
