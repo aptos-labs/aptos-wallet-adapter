@@ -3,6 +3,6 @@
 "@aptos-labs/wallet-adapter-react": minor
 ---
 
-Add opt-in SLH-DSA-SHA2-128s (AIP-137) subpath exports (`@aptos-labs/wallet-adapter-core/slh-dsa-sha2-128s` and `@aptos-labs/wallet-adapter-react/slh-dsa-sha2-128s`) for `@aptos-labs/ts-sdk@^8.0.0` consumers.
+Enable post-quantum SLH-DSA-SHA2-128s (AIP-137) support by default by registering `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` from `@aptos-labs/wallet-adapter-core`'s main entrypoint (automatically inherited by `@aptos-labs/wallet-adapter-react`).
 
-Importing either subpath registers SLH-DSA key, signature, and authenticator BCS deserialization variants in `@aptos-labs/ts-sdk` and re-exports `SlhDsaSha2128sPrivateKey`, `SlhDsaSha2128sPublicKey`, and `SlhDsaSha2128sSignature`, without pulling `@noble/post-quantum` into non-SLH bundles or breaking `@aptos-labs/ts-sdk@7.x` consumers.
+Updates `@aptos-labs/wallet-adapter-core`'s `@aptos-labs/ts-sdk` peer dependency to `^8.0.0` since `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` requires `ts-sdk` v8.

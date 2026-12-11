@@ -10,7 +10,7 @@ A comprehensive monorepo developed and maintained by Aptos for wallet and dapp b
 - **Cross-Chain Transfers**: USDC transfers between Aptos and other chains (Solana, Ethereum, Sui, etc.) via Circle's CCTP
 - **Derived Wallets**: Create Aptos wallets derived from external chain keys (Ethereum, Solana, Sui)
 - **UI Components**: Pre-built wallet selector components for Ant Design and Material-UI
-- **Post-Quantum SLH-DSA Support**: Opt-in SLH-DSA-SHA2-128s (AIP-137) support with `@aptos-labs/ts-sdk@^8.0.0` via `@aptos-labs/wallet-adapter-core/slh-dsa-sha2-128s` and `@aptos-labs/wallet-adapter-react/slh-dsa-sha2-128s`
+- **Post-Quantum SLH-DSA Support**: Built-in SLH-DSA-SHA2-128s (AIP-137) support enabled by default with `@aptos-labs/ts-sdk@^8.0.0`
 - **Comprehensive Testing**: Full test coverage with Vitest
 
 ## Getting Started

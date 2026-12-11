@@ -1,3 +1,4 @@
+import "@aptos-labs/ts-sdk/slh-dsa-sha2-128s";
 import type { AptosSignInBoundFields } from "@aptos-labs/wallet-standard";
 import { WALLET_ADAPTER_CORE_VERSION } from "./version";
 
