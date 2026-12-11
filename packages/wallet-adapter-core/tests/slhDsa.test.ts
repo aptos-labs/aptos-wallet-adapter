@@ -24,19 +24,18 @@ import {
   TransactionPayloadEntryFunction,
 } from "@aptos-labs/ts-sdk";
 import {
+  SlhDsaSha2128sPrivateKey,
+  SlhDsaSha2128sPublicKey,
+  SlhDsaSha2128sSignature,
+} from "@aptos-labs/ts-sdk/slh-dsa-sha2-128s";
+import {
   AccountInfo,
   type AptosWallet,
   type NetworkInfo,
   UserResponseStatus,
 } from "@aptos-labs/wallet-standard";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { WalletReadyState } from "../src/constants";
-import {
-  SlhDsaSha2128sPrivateKey,
-  SlhDsaSha2128sPublicKey,
-  SlhDsaSha2128sSignature,
-} from "../src/slh-dsa-sha2-128s";
-import { type AdapterWallet, WalletCore } from "../src/WalletCore";
+import { type AdapterWallet, WalletCore, WalletReadyState } from "../src";
 
 const mockedWallets: AptosWallet[] = [];
 

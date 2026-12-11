@@ -296,15 +296,7 @@ const onSignMessageAndVerify = async () => {
 
 #### Post-Quantum SLH-DSA-SHA2-128s Support (AIP-137)
 
-If your dapp uses `@aptos-labs/ts-sdk@^8.0.0` and needs to support wallets with SLH-DSA-SHA2-128s accounts (single-key or mixed `MultiKey`), import the opt-in subpath once at your app entrypoint before mounting `AptosWalletAdapterProvider`:
-
-```tsx
-import "@aptos-labs/wallet-adapter-react/slh-dsa-sha2-128s";
-```
-
-Equivalently, you can import `@aptos-labs/wallet-adapter-core/slh-dsa-sha2-128s` or `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` directly.
-
-This registration is opt-in so applications that do not need SLH-DSA do not bundle `@noble/post-quantum` and applications on `@aptos-labs/ts-sdk@7.x` are unaffected. It is required whenever a wallet or plugin BCS-deserializes SLH-DSA `AccountInfo` or `AccountAuthenticator` payloads (for example, Petra Web or transaction submission via `submitTransaction`).
+SLH-DSA-SHA2-128s (AIP-137) accounts, signatures, and authenticators are enabled by default when using `@aptos-labs/wallet-adapter-react` (with `@aptos-labs/ts-sdk@^8.0.0`). `@aptos-labs/wallet-adapter-core` automatically registers `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` on import, so single-key and mixed `MultiKey` SLH-DSA wallets—including wallets/plugins like Petra Web that BCS-deserialize `AccountInfo` and `AccountAuthenticator`—work out of the box without any additional import.
 
 ### Use a UI package (recommended)
 

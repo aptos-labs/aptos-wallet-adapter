@@ -116,21 +116,9 @@ await walletCore.disconnect();
 
 ### Post-Quantum SLH-DSA-SHA2-128s Support (AIP-137)
 
-When using `@aptos-labs/ts-sdk@^8.0.0`, SLH-DSA-SHA2-128s keys, signatures, and authenticators are isolated behind an opt-in subpath so `@noble/post-quantum` is not pulled into bundles that do not use SLH-DSA and `@aptos-labs/ts-sdk@7.x` consumers remain unaffected.
+`@aptos-labs/wallet-adapter-core` automatically registers `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` when imported (requires `@aptos-labs/ts-sdk@^8.0.0`). No extra registration import is needed.
 
-Import the subpath once at your application entrypoint (before connecting a wallet or submitting transactions):
-
-```ts
-import "@aptos-labs/wallet-adapter-core/slh-dsa-sha2-128s";
-```
-
-Importing `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` directly performs the same runtime registration. This subpath also re-exports `SlhDsaSha2128sPrivateKey`, `SlhDsaSha2128sPublicKey`, and `SlhDsaSha2128sSignature`.
-
-**Why this registration step is required:**
-
-- Wallets and plugins that BCS-deserialize `AccountInfo` or `AccountAuthenticator` (such as Petra Web and `@aptos-labs/wallet-standard`) rely on `@aptos-labs/ts-sdk`'s runtime variant registry.
-- `WalletCore.submitTransaction` and fallback `signAndSubmitTransaction` paths normalize `AccountAuthenticator` via BCS deserialization before submitting to the fullnode.
-- Without the import, deserializing an SLH-DSA `AnyPublicKey`, `AnySignature`, `MultiKey`, `AccountInfo`, or `AccountAuthenticator` throws `Unknown variant index for AnyPublicKey: 5. If this is an SLH-DSA key, ensure @aptos-labs/ts-sdk/slh-dsa-sha2-128s is imported.`
+SLH-DSA-SHA2-128s single-key (`AnyPublicKey`) and mixed `MultiKey` accounts, signatures, and authenticators work out of the box across `connect`, `onAccountChange`, `signTransaction`, `submitTransaction`, `signAndSubmitTransaction`, `signMessage`, and `signMessageAndVerify`, including wallets/plugins like Petra Web that BCS-deserialize `AccountInfo` and `AccountAuthenticator` payloads.
 
 ## API Reference
 
