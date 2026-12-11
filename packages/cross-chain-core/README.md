@@ -356,5 +356,5 @@ try {
 ## Requirements
 
 - Node.js 22+
-- `@aptos-labs/ts-sdk` ^8.0.0 (peer dependency)
+- `@aptos-labs/ts-sdk` ^8.0.2 (peer dependency)
 - `@aptos-labs/wallet-adapter-react` - This package is designed to work with the Aptos Wallet Adapter ecosystem, specifically using the derived wallet adapters (`@aptos-labs/derived-wallet-solana`, `@aptos-labs/derived-wallet-ethereum`, `@aptos-labs/derived-wallet-sui`) that are part of this project

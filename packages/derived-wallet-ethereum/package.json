@@ -42,7 +42,7 @@
     "viem": "^2.58.4"
   },
   "peerDependencies": {
-    "@aptos-labs/ts-sdk": "^8.0.0"
+    "@aptos-labs/ts-sdk": "^8.0.2"
   },
   "devDependencies": {
     "@aptos-labs/wallet-adapter-tsconfig": "workspace:*",

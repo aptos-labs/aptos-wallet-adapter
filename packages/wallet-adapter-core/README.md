@@ -26,7 +26,7 @@ yarn add @aptos-labs/wallet-adapter-core
 **Peer Dependencies:**
 
 ```bash
-npm install @aptos-labs/ts-sdk@^8.0.0
+npm install @aptos-labs/ts-sdk@^8.0.2
 ```
 
 ## Usage
@@ -116,7 +116,7 @@ await walletCore.disconnect();
 
 ### Post-Quantum SLH-DSA-SHA2-128s Support (AIP-137)
 
-`@aptos-labs/wallet-adapter-core` automatically registers `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` when imported (requires `@aptos-labs/ts-sdk@^8.0.0`). No extra registration import is needed.
+`@aptos-labs/wallet-adapter-core` automatically registers `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` when imported (requires `@aptos-labs/ts-sdk@^8.0.2`). No extra registration import is needed.
 
 SLH-DSA-SHA2-128s single-key (`AnyPublicKey`) and mixed `MultiKey` accounts, signatures, and authenticators work out of the box across `connect`, `onAccountChange`, `signTransaction`, `submitTransaction`, `signAndSubmitTransaction`, `signMessage`, and `signMessageAndVerify`, including wallets/plugins like Petra Web that BCS-deserialize `AccountInfo` and `AccountAuthenticator` payloads.
 
