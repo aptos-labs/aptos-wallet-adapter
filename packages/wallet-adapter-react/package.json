@@ -11,6 +11,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./slh-dsa-sha2-128s": {
+      "types": "./dist/slh-dsa-sha2-128s.d.ts",
+      "import": "./dist/slh-dsa-sha2-128s.js",
+      "default": "./dist/slh-dsa-sha2-128s.js"
     }
   },
   "repository": {
@@ -31,10 +36,10 @@
     "React"
   ],
   "scripts": {
-    "build:bundle": "tsup src/index.tsx --format esm --sourcemap",
+    "build:bundle": "tsup src/index.tsx src/slh-dsa-sha2-128s.ts --format esm --sourcemap",
     "build:declarations": "tsc --emitDeclarationOnly --declaration --declarationMap",
     "build": "pnpm build:bundle && pnpm build:declarations",
-    "dev": "tsup src/index.tsx --format esm --watch",
+    "dev": "tsup src/index.tsx src/slh-dsa-sha2-128s.ts --format esm --watch",
     "test": "vitest run",
     "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist",
     "lint": "biome lint src"

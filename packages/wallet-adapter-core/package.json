@@ -11,6 +11,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./slh-dsa-sha2-128s": {
+      "types": "./dist/slh-dsa-sha2-128s.d.ts",
+      "import": "./dist/slh-dsa-sha2-128s.js",
+      "default": "./dist/slh-dsa-sha2-128s.js"
     }
   },
   "repository": {
@@ -32,10 +37,10 @@
   "scripts": {
     "update-version": "node ../../scripts/write-version.mjs WALLET_ADAPTER_CORE_VERSION",
     "build-package": "export $(cat .env | xargs); pnpm build:bundle && pnpm build:declarations",
-    "build:bundle": "tsup src/index.ts --format esm --sourcemap --env.GAID $GAID",
+    "build:bundle": "tsup src/index.ts src/slh-dsa-sha2-128s.ts --format esm --sourcemap --env.GAID $GAID",
     "build:declarations": "tsc --emitDeclarationOnly --declaration --declarationMap",
     "build": "pnpm run update-version && pnpm run build-package",
-    "dev": "export $(cat .env | xargs); tsup src/index.ts --format esm --watch --env.GAID $GAID",
+    "dev": "export $(cat .env | xargs); tsup src/index.ts src/slh-dsa-sha2-128s.ts --format esm --watch --env.GAID $GAID",
     "test": "vitest run",
     "lint": "biome lint src",
     "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist"
