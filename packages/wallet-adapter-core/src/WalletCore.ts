@@ -738,7 +738,7 @@ export class WalletCore extends EventEmitter<WalletCoreEvents> {
       setLocalStorage(selectedWallet.name);
       this._connected = true;
       this.recordEvent("wallet_connect");
-      this.emit("connect", account);
+      this.emit("connect", this._account);
       return output;
     } catch (error: any) {
       this.clearData();

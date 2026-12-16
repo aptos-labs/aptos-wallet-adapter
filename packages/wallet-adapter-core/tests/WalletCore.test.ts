@@ -1,8 +1,11 @@
 import {
+  AccountAddress,
   AccountAuthenticatorEd25519,
   Ed25519PrivateKey,
+  Ed25519PublicKey,
   Network,
 } from "@aptos-labs/ts-sdk";
+import { AccountInfo } from "@aptos-labs/wallet-standard";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { WalletCore } from "../src/WalletCore";
 import { foreign } from "./mocks/foreign";
@@ -269,6 +272,27 @@ describe("WalletCore", () => {
     it("should return undefined for non-existent wallet", async () => {
       const result = await walletCore.connect("NonExistentWallet");
       expect(result).toBeUndefined();
+    });
+
+    it("emits the normalized account on connect", async () => {
+      const privateKey = new Ed25519PrivateKey(new Uint8Array(32).fill(7));
+      const foreignAccount = new AccountInfo({
+        address: foreign(AccountAddress.from("0x1")),
+        publicKey: foreign(privateKey.publicKey()),
+      });
+      const listener = vi.fn();
+      walletCore.on("connect", listener);
+
+      await (walletCore as any).connectWallet(createMockWallet(), async () => ({
+        account: foreignAccount,
+        output: undefined,
+      }));
+
+      expect(listener).toHaveBeenCalledTimes(1);
+      const emitted = listener.mock.calls[0][0];
+      expect(emitted).toBe(walletCore.account);
+      expect(emitted.address).toBeInstanceOf(AccountAddress);
+      expect(emitted.publicKey).toBeInstanceOf(Ed25519PublicKey);
     });
   });
 
