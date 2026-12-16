@@ -41,6 +41,24 @@ function base64ToUint8Array(base64: string): Uint8Array {
  * });
  * ```
  */
+/**
+ * Structural check for a Wormhole `UniversalAddress`. `instanceof` alone misses
+ * instances created by a different copy of the Wormhole SDK (e.g. the dapp's),
+ * which would otherwise be serialized without the `UniversalAddress` marker.
+ */
+function isUniversalAddress(value: unknown): value is UniversalAddress {
+  if (value instanceof UniversalAddress) return true;
+  if (typeof value !== "object" || value === null) return false;
+  const candidate = value as Partial<UniversalAddress>;
+  return (
+    candidate.address instanceof Uint8Array &&
+    candidate.address.length === UniversalAddress.byteSize &&
+    typeof candidate.toUint8Array === "function" &&
+    typeof candidate.toUniversalAddress === "function" &&
+    typeof candidate.toNative === "function"
+  );
+}
+
 export function serializeReceipt(
   receipt: routes.Receipt<AttestationReceipt>,
 ): unknown {
@@ -51,7 +69,7 @@ export function serializeReceipt(
       }
       // Check UniversalAddress before Uint8Array — if the SDK ever makes
       // UniversalAddress extend Uint8Array the order matters.
-      if (value instanceof UniversalAddress) {
+      if (isUniversalAddress(value)) {
         return {
           __type: "UniversalAddress",
           value: uint8ArrayToBase64(value.toUint8Array()),

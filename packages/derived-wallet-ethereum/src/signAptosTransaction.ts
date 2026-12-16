@@ -13,10 +13,14 @@ import {
   Serializer,
 } from "@aptos-labs/ts-sdk";
 import type { UserResponse } from "@aptos-labs/wallet-standard";
-import { BrowserProvider, type Eip1193Provider } from "ethers";
+import type { BrowserProvider, Eip1193Provider } from "ethers";
 import { createSiweEnvelopeForAptosTransaction } from "./createSiweEnvelope";
 import { EIP1193SiweSignature } from "./EIP1193DerivedSignature";
-import { type EthereumAddress, wrapEthersUserResponse } from "./shared";
+import {
+  type EthereumAddress,
+  toBrowserProvider,
+  wrapEthersUserResponse,
+} from "./shared";
 
 /**
  * A first byte of the signature that indicates the "message type", this is defined in the
@@ -115,10 +119,7 @@ export async function signAptosTransactionWithEthereum(
   input: SignAptosTransactionWithEthereumInput,
 ): Promise<UserResponse<AccountAuthenticator>> {
   const { authenticationFunction, rawTransaction } = input;
-  const eip1193Provider =
-    input.eip1193Provider instanceof BrowserProvider
-      ? input.eip1193Provider
-      : new BrowserProvider(input.eip1193Provider);
+  const eip1193Provider = toBrowserProvider(input.eip1193Provider);
 
   const accounts = await eip1193Provider.listAccounts();
   const ethereumAccount = input.ethereumAddress

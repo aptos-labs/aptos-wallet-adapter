@@ -406,4 +406,25 @@ describe("receiptSerialization", () => {
       expect(deserialized).toEqual(original);
     });
   });
+  it("should round-trip a UniversalAddress from another SDK copy", () => {
+    const real = new UniversalAddress(new Uint8Array(32).fill(7));
+    // Simulate an instance from a different copy of the Wormhole SDK:
+    // same shape, but fails `instanceof UniversalAddress`.
+    const foreign = Object.create({
+      toUint8Array: real.toUint8Array,
+      toUniversalAddress: real.toUniversalAddress,
+      toNative: real.toNative,
+    });
+    foreign.address = real.address;
+    expect(foreign).not.toBeInstanceOf(UniversalAddress);
+
+    const serialized = serializeReceipt({
+      attestation: { foo: foreign },
+    } as any);
+    expect((serialized as any).attestation.foo.__type).toBe("UniversalAddress");
+
+    const revived = deserializeReceipt(serialized) as any;
+    expect(revived.attestation.foo).toBeInstanceOf(UniversalAddress);
+    expect(revived.attestation.foo.equals(real)).toBe(true);
+  });
 });

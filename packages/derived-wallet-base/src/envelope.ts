@@ -2,7 +2,7 @@ import {
   type AnyRawTransaction,
   NetworkToChainId,
   type TransactionPayload,
-  TransactionPayloadEntryFunction,
+  type TransactionPayloadEntryFunction,
 } from "@aptos-labs/ts-sdk";
 import type { StructuredMessage } from "./StructuredMessage";
 
@@ -23,8 +23,17 @@ export function getChainName(chainId: number) {
 /**
  * Extract the fully-qualified entry function name from the transaction payload, when applicable
  */
+function isEntryFunctionPayload(
+  payload: TransactionPayload,
+): payload is TransactionPayloadEntryFunction {
+  const { entryFunction } = payload as Partial<TransactionPayloadEntryFunction>;
+  return typeof entryFunction === "object" && entryFunction !== null;
+}
+
 export function getEntryFunctionName(payload: TransactionPayload) {
-  if (!(payload instanceof TransactionPayloadEntryFunction)) {
+  // Structural check rather than `instanceof TransactionPayloadEntryFunction`:
+  // the payload may come from a different copy of `@aptos-labs/ts-sdk`.
+  if (!isEntryFunctionPayload(payload)) {
     return undefined;
   }
   const moduleAddress = payload.entryFunction.module_name.address.toString();

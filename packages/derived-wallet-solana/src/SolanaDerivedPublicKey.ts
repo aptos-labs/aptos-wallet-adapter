@@ -54,7 +54,12 @@ export class SolanaDerivedPublicKey extends AccountPublicKey {
 
   verifySignature({ message, signature }: VerifySignatureArgs): boolean {
     const parsedSigningMessage = parseAptosSigningMessage(message);
-    if (!parsedSigningMessage || !(signature instanceof Ed25519Signature)) {
+    // Structural check rather than `instanceof Ed25519Signature`: the signature
+    // may come from a different copy of `@aptos-labs/ts-sdk` than this package's.
+    if (
+      !parsedSigningMessage ||
+      signature.toUint8Array().length !== Ed25519Signature.LENGTH
+    ) {
       return false;
     }
 

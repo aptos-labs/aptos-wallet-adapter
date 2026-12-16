@@ -191,7 +191,7 @@ export function validateExpireTimestamp(value: number): void {
  * burn transaction has already been submitted (i.e. during attestation tracking
  * or Aptos claiming).
  *
- * Consumers should check `instanceof TransferError` in their catch block
+ * Consumers should check `isTransferError(error)` (or `instanceof TransferError`) in their catch block
  * to recover the `originChainTxnId` and display an explorer link so the
  * user can verify their burn on-chain.
  */
@@ -218,7 +218,7 @@ export class TransferError extends Error {
  * transaction has already been submitted (i.e. during attestation tracking
  * or destination-chain claiming).
  *
- * Consumers should check `instanceof WithdrawError` in their catch block
+ * Consumers should check `isWithdrawError(error)` (or `instanceof WithdrawError`) in their catch block
  * to recover the `originChainTxnId` and display an explorer link so the
  * user can verify their burn on-chain.
  */
@@ -246,4 +246,36 @@ export class WithdrawError extends Error {
     this.phase = phase;
     this.cause = cause;
   }
+}
+
+/**
+ * Type guard for {@link TransferError}. Prefer this over `instanceof`, which
+ * fails when the error comes from a different copy of this package
+ * (e.g. duplicated in a bundle).
+ */
+export function isTransferError(error: unknown): error is TransferError {
+  if (error instanceof TransferError) return true;
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    (error as { name?: unknown }).name === "TransferError" &&
+    typeof (error as { originChainTxnId?: unknown }).originChainTxnId ===
+      "string"
+  );
+}
+
+/**
+ * Type guard for {@link WithdrawError}. Prefer this over `instanceof`, which
+ * fails when the error comes from a different copy of this package
+ * (e.g. duplicated in a bundle).
+ */
+export function isWithdrawError(error: unknown): error is WithdrawError {
+  if (error instanceof WithdrawError) return true;
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    (error as { name?: unknown }).name === "WithdrawError" &&
+    typeof (error as { originChainTxnId?: unknown }).originChainTxnId ===
+      "string"
+  );
 }
