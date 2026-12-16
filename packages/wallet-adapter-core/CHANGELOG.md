@@ -1,5 +1,19 @@
 # @aptos-labs/wallet-adapter-core
 
+## 10.2.0
+
+### Minor Changes
+
+- 8a7effd: Require `@aptos-labs/ts-sdk` `^8.0.2` in `peerDependencies` across all packages.
+- 692c55b: Enable post-quantum SLH-DSA-SHA2-128s (AIP-137) support by default by registering `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` from `@aptos-labs/wallet-adapter-core`'s main entrypoint (automatically inherited by `@aptos-labs/wallet-adapter-react`).
+  
+  Updates `@aptos-labs/wallet-adapter-core`'s `@aptos-labs/ts-sdk` peer dependency to `^8.0.0` since `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` requires `ts-sdk` v8.
+
+### Patch Changes
+
+- ea616ac: Bump upstream dependencies to their `@aptos-labs/ts-sdk` v8 releases: `@aptos-labs/wallet-standard` to `^3.0.0`, `@petra-app/wallet-adapter-plugin` to `^2.0.0`, `@aptos-labs/gas-station-client` to `^3.0.0`, and `@aptos-labs/siwa` to `^0.6.0`.
+- 30f0e47: Deduplicate concurrent `getLedgerInfo` chain ID prefetch requests across the built-in Petra Web wallets during `getSDKWallets` initialization on non-mainnet/testnet networks.
+
 ## 10.1.0
 
 ### Minor Changes

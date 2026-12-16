@@ -1,5 +1,18 @@
 # @aptos-labs/derived-wallet-sui
 
+## 1.2.0
+
+### Minor Changes
+
+- 8a7effd: Require `@aptos-labs/ts-sdk` `^8.0.2` in `peerDependencies` across all packages.
+
+### Patch Changes
+
+- ea616ac: Bump upstream dependencies to their `@aptos-labs/ts-sdk` v8 releases: `@aptos-labs/wallet-standard` to `^3.0.0`, `@petra-app/wallet-adapter-plugin` to `^2.0.0`, `@aptos-labs/gas-station-client` to `^3.0.0`, and `@aptos-labs/siwa` to `^0.6.0`.
+- Updated dependencies [ea616ac]
+- Updated dependencies [8a7effd]
+  - @aptos-labs/derived-wallet-base@1.2.0
+
 ## 1.1.0
 
 ### Minor Changes
