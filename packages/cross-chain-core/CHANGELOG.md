@@ -1,5 +1,23 @@
 # @aptos-labs/cross-chain-core
 
+## 7.2.0
+
+### Minor Changes
+
+- 8a7effd: Require `@aptos-labs/ts-sdk` `^8.0.2` in `peerDependencies` across all packages.
+
+### Patch Changes
+
+- ea616ac: Bump upstream dependencies to their `@aptos-labs/ts-sdk` v8 releases: `@aptos-labs/wallet-standard` to `^3.0.0`, `@petra-app/wallet-adapter-plugin` to `^2.0.0`, `@aptos-labs/gas-station-client` to `^3.0.0`, and `@aptos-labs/siwa` to `^0.6.0`.
+- Updated dependencies [ea616ac]
+- Updated dependencies [30f0e47]
+- Updated dependencies [8a7effd]
+- Updated dependencies [692c55b]
+  - @aptos-labs/derived-wallet-ethereum@1.2.0
+  - @aptos-labs/derived-wallet-solana@1.2.0
+  - @aptos-labs/derived-wallet-sui@1.2.0
+  - @aptos-labs/wallet-adapter-core@10.2.0
+
 ## 7.1.0
 
 ### Minor Changes

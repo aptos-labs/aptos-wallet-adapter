@@ -1,5 +1,12 @@
 # @aptos-labs/wallet-adapter-ant-design
 
+## 7.0.2
+
+### Patch Changes
+
+- Updated dependencies [692c55b]
+  - @aptos-labs/wallet-adapter-react@10.1.0
+
 ## 7.0.1
 
 ### Patch Changes
