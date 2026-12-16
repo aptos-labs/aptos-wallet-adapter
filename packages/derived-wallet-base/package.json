@@ -34,7 +34,7 @@
     ]
   },
   "dependencies": {
-    "@aptos-labs/wallet-standard": "^2.0.1"
+    "@aptos-labs/wallet-standard": "^3.0.0"
   },
   "peerDependencies": {
     "@aptos-labs/ts-sdk": "^8.0.2"
