@@ -5,7 +5,7 @@
 ### Minor Changes
 
 - 64e9c50: Support `@aptos-labs/ts-sdk` `^8.0.0` alongside `7.x` in `peerDependencies`.
-  
+
   See the [ts-sdk 8.0 upgrade guide](https://github.com/aptos-labs/aptos-ts-sdk/blob/main/upgrade-guides/UPGRADE_GUIDE_8.0.0.md) for details on `@aptos-labs/ts-sdk` v8.
 
 ### Patch Changes
@@ -19,7 +19,6 @@
 - 0e2b26b: Drop Aptos Connect and Identity Connect entirely. The built-in Petra Web wallets ("Continue with Google", "Continue with Apple" and "Petra Web") now come from `@petra-app/wallet-adapter-plugin`, replacing `@aptos-connect/wallet-adapter-plugin`. The adapter no longer installs any `@aptos-connect/*`, `@identity-connect/*` or `@telegram-apps/*` package. It still installs the wallets itself: dapps do not need to register the plugin.
 
   **Migration**
-
   - Rename `dappConfig.aptosConnect` to `dappConfig.petraWeb`. It accepts `claimSecretKey`, `dappName`, `dappImageURI`, `frontendBaseURL` and `aptosClientConfig`.
   - Remove `dappConfig.aptosConnectDappId` and the nested `dappId`, `preferredWalletName`, `backendBaseURL` and `tgWebAppURL` options. Paired accounts and the Telegram mini-app transport are no longer supported.
   - `@aptos-labs/ts-sdk` `^7.5.0` is now the minimum peer version.

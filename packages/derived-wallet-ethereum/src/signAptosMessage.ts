@@ -8,10 +8,14 @@ import type {
   AptosSignMessageOutput,
   UserResponse,
 } from "@aptos-labs/wallet-standard";
-import { BrowserProvider, type Eip1193Provider } from "ethers";
+import type { BrowserProvider, Eip1193Provider } from "ethers";
 import { EIP1193DerivedPublicKey } from "./EIP1193DerivedPublicKey";
 import { EIP1193PersonalSignature } from "./EIP1193DerivedSignature";
-import { type EthereumAddress, wrapEthersUserResponse } from "./shared";
+import {
+  type EthereumAddress,
+  toBrowserProvider,
+  wrapEthersUserResponse,
+} from "./shared";
 
 export interface SignAptosMessageWithEthereumInput {
   eip1193Provider: Eip1193Provider | BrowserProvider;
@@ -24,10 +28,7 @@ export async function signAptosMessageWithEthereum(
   input: SignAptosMessageWithEthereumInput,
 ): Promise<UserResponse<AptosSignMessageOutput>> {
   const { authenticationFunction, messageInput } = input;
-  const eip1193Provider =
-    input.eip1193Provider instanceof BrowserProvider
-      ? input.eip1193Provider
-      : new BrowserProvider(input.eip1193Provider);
+  const eip1193Provider = toBrowserProvider(input.eip1193Provider);
 
   const accounts = await eip1193Provider.listAccounts();
   const ethereumAccount = input.ethereumAddress

@@ -8,11 +8,11 @@ import {
   Wormhole,
   wormhole,
 } from "@wormhole-foundation/sdk";
-import * as routes from "@wormhole-foundation/sdk-connect/routes";
 import aptos from "@wormhole-foundation/sdk/aptos";
 import evm from "@wormhole-foundation/sdk/evm";
 import solana from "@wormhole-foundation/sdk/solana";
 import sui from "@wormhole-foundation/sdk/sui";
+import * as routes from "@wormhole-foundation/sdk-connect/routes";
 import {
   type Chain,
   type CrossChainCore,
@@ -594,7 +594,7 @@ export class WormholeProvider
    * try {
    *   await provider.withdraw({ ... });
    * } catch (error) {
-   *   if (error instanceof WithdrawError && error.phase === "claiming") {
+   *   if (isWithdrawError(error) && error.phase === "claiming") {
    *     const result = await provider.retryWithdrawClaim({
    *       sourceChain,
    *       destinationAddress,

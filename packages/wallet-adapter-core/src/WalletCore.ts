@@ -90,6 +90,12 @@ import {
   removeLocalStorage,
   setLocalStorage,
 } from "./utils";
+import {
+  isFeatureVersionAtLeast,
+  normalizeAccountAuthenticator,
+  normalizeAccountInfo,
+  normalizeSignature,
+} from "./utils/normalize";
 import type {
   AptosStandardSupportedWallet,
   AvailableWallets,
@@ -498,7 +504,7 @@ export class WalletCore extends EventEmitter<WalletCoreEvents> {
    * @param account An account
    */
   setAccount(account: AccountInfo | null): void {
-    this._account = account;
+    this._account = account ? normalizeAccountInfo(account) : null;
   }
 
   /**
@@ -695,7 +701,16 @@ export class WalletCore extends EventEmitter<WalletCoreEvents> {
           .message;
       }
 
-      return { account: response.args.account, output: response.args };
+      const account = normalizeAccountInfo(response.args.account);
+      const output: AptosSignInOutput = {
+        ...response.args,
+        account,
+        signature: normalizeSignature(
+          response.args.signature,
+          account.publicKey,
+        ),
+      };
+      return { account, output };
     });
   }
 
@@ -723,7 +738,7 @@ export class WalletCore extends EventEmitter<WalletCoreEvents> {
       setLocalStorage(selectedWallet.name);
       this._connected = true;
       this.recordEvent("wallet_connect");
-      this.emit("connect", account);
+      this.emit("connect", this._account);
       return output;
     } catch (error: any) {
       this.clearData();
@@ -798,8 +813,10 @@ export class WalletCore extends EventEmitter<WalletCoreEvents> {
         // check for backward compatibility. before version 1.1.0 the standard expected
         // AnyRawTransaction input so the adapter built the transaction before sending it to the wallet
         if (
-          this._wallet.features["aptos:signAndSubmitTransaction"].version !==
-          "1.1.0"
+          !isFeatureVersionAtLeast(
+            this._wallet.features["aptos:signAndSubmitTransaction"].version,
+            "1.1.0",
+          )
         ) {
           const aptosConfig = getAptosConfig(this._network, this._dappConfig);
 
@@ -923,12 +940,15 @@ export class WalletCore extends EventEmitter<WalletCoreEvents> {
             .message;
         }
         return {
-          authenticator: response.args,
+          authenticator: normalizeAccountAuthenticator(response.args),
           rawTransaction: transactionOrPayload.rawTransaction.bcsToBytes(),
         };
       } // dapp sends a transaction data input (i.e InputTransactionData), which is supported by the wallet standard at signTransaction version 1.1.0
       else if (
-        this._wallet.features["aptos:signTransaction"]?.version === "1.1.0"
+        isFeatureVersionAtLeast(
+          this._wallet.features["aptos:signTransaction"]?.version,
+          "1.1.0",
+        )
       ) {
         // convert input to standard expected input
         const signTransactionV1_1StandardInput: AptosSignTransactionInputV1_1 =
@@ -959,7 +979,9 @@ export class WalletCore extends EventEmitter<WalletCoreEvents> {
             .message;
         }
         return {
-          authenticator: response.args.authenticator,
+          authenticator: normalizeAccountAuthenticator(
+            response.args.authenticator,
+          ),
           rawTransaction: response.args.rawTransaction.bcsToBytes(),
         };
       } else {
@@ -986,7 +1008,7 @@ export class WalletCore extends EventEmitter<WalletCoreEvents> {
         }
 
         return {
-          authenticator: response.args,
+          authenticator: normalizeAccountAuthenticator(response.args),
           rawTransaction: transaction.bcsToBytes(),
         };
       }
@@ -1017,7 +1039,13 @@ export class WalletCore extends EventEmitter<WalletCoreEvents> {
         throw new WalletConnectionError("User has rejected the request")
           .message;
       }
-      return response.args;
+      return {
+        ...response.args,
+        signature: normalizeSignature(
+          response.args.signature,
+          this._account?.publicKey,
+        ),
+      };
     } catch (error: any) {
       const errMsg = generalizedErrorMessage(error);
       throw new WalletSignMessageError(errMsg).message;
@@ -1174,17 +1202,21 @@ export class WalletCore extends EventEmitter<WalletCoreEvents> {
       const signingMessage = new TextEncoder().encode(
         response.args.fullMessage,
       );
+      const signature = normalizeSignature(
+        response.args.signature,
+        this._account.publicKey,
+      );
       if ("verifySignatureAsync" in (this._account.publicKey as Object)) {
         return await this._account.publicKey.verifySignatureAsync({
           aptosConfig,
           message: signingMessage,
-          signature: response.args.signature,
+          signature,
           options: { throwErrorWithReason: true },
         });
       }
       return this._account.publicKey.verifySignature({
         message: signingMessage,
-        signature: response.args.signature,
+        signature,
       });
     } catch (error: any) {
       const errMsg = generalizedErrorMessage(error);
