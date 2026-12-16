@@ -35,8 +35,8 @@
   },
   "dependencies": {
     "@aptos-labs/derived-wallet-base": "workspace:^",
-    "@aptos-labs/siwa": "^0.5.2",
-    "@aptos-labs/wallet-standard": "^2.0.1",
+    "@aptos-labs/siwa": "^0.6.0",
+    "@aptos-labs/wallet-standard": "^3.0.0",
     "@mysten/bcs": "^2.1.4",
     "@mysten/sui": "3.0.1",
     "@mysten/wallet-standard": "^0.22.1"
