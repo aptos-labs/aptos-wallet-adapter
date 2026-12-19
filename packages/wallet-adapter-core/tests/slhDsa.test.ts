@@ -696,7 +696,7 @@ describe("WalletCore SLH-DSA-SHA2-128s support", () => {
       expect(isValid).toBe(false);
     });
 
-    it("returns false for a mismatched inner signature scheme (Ed25519 AnySignature against SLH-DSA AnyPublicKey)", async () => {
+    it("rejects for a mismatched inner signature scheme (Ed25519 AnySignature against SLH-DSA AnyPublicKey)", async () => {
       const mockWallet = createSlhDsaMockWallet({
         accountInfo: slhAccountInfo,
       });
@@ -717,12 +717,14 @@ describe("WalletCore SLH-DSA-SHA2-128s support", () => {
       const walletCore = new WalletCore([], { network: Network.DEVNET }, true);
       await walletCore.connect(mockWallet.name);
 
-      const isValid = await walletCore.signMessageAndVerify({
-        message: "Hello post-quantum Aptos",
-        nonce: "pq-nonce-123",
-      });
-
-      expect(isValid).toBe(false);
+      await expect(
+        walletCore.signMessageAndVerify({
+          message: "Hello post-quantum Aptos",
+          nonce: "pq-nonce-123",
+        }),
+      ).rejects.toThrow(
+        /Signature variant 0 cannot be verified by a public key of variant 5/,
+      );
     });
 
     it("rejects when wallet returns a bare SlhDsaSha2128sSignature instead of AnySignature", async () => {

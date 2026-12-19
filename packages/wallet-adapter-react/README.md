@@ -294,9 +294,9 @@ const onSignMessageAndVerify = async () => {
 <button onClick={onSignMessageAndVerify}>Sign message and verify</button>;
 ```
 
-#### Post-Quantum SLH-DSA-SHA2-128s Support (AIP-137)
+#### Post-Quantum Signature Support (SLH-DSA-SHA2-128s & ML-DSA-44)
 
-SLH-DSA-SHA2-128s (AIP-137) accounts, signatures, and authenticators are enabled by default when using `@aptos-labs/wallet-adapter-react` (with `@aptos-labs/ts-sdk@^8.0.2`). `@aptos-labs/wallet-adapter-core` automatically registers `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` on import, so single-key and mixed `MultiKey` SLH-DSA wallets—including wallets/plugins like Petra Web that BCS-deserialize `AccountInfo` and `AccountAuthenticator`—work out of the box without any additional import.
+SLH-DSA-SHA2-128s (AIP-137) and ML-DSA-44 (FIPS 204) accounts, signatures, and authenticators are enabled by default when using `@aptos-labs/wallet-adapter-react` (with `@aptos-labs/ts-sdk@^8.2.0`). `@aptos-labs/wallet-adapter-core` automatically registers `@aptos-labs/ts-sdk/slh-dsa-sha2-128s` and `@aptos-labs/ts-sdk/ml-dsa-44` on import, so single-key and mixed `MultiKey` post-quantum wallets—including wallets/plugins like Petra Web that BCS-deserialize `AccountInfo` and `AccountAuthenticator`—work out of the box without any additional import.
 
 ### Use a UI package (recommended)
 
