@@ -1,5 +1,18 @@
 # @aptos-labs/wallet-adapter-react
 
+## 10.2.0
+
+### Minor Changes
+
+- 4049a01: Enable post-quantum ML-DSA-44 (FIPS 204) support by default by registering `@aptos-labs/ts-sdk/ml-dsa-44` from `@aptos-labs/wallet-adapter-core`'s main entrypoint (automatically inherited by `@aptos-labs/wallet-adapter-react` and `@aptos-labs/cross-chain-core`).
+  
+  Updates `@aptos-labs/wallet-adapter-core` and `@aptos-labs/cross-chain-core`'s `@aptos-labs/ts-sdk` peer dependency to `^8.1.0` since `@aptos-labs/ts-sdk/ml-dsa-44` requires `@aptos-labs/ts-sdk` 8.1.0 or newer.
+
+### Patch Changes
+
+- Updated dependencies [4049a01]
+  - @aptos-labs/wallet-adapter-core@10.3.0
+
 ## 10.1.0
 
 ### Minor Changes
