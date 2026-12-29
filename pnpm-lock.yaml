@@ -6,7 +6,7 @@ settings:
 
 overrides:
   '@aptos-labs/aptos-client': ^4.1.0
-  '@aptos-labs/ts-sdk': ^8.0.2
+  '@aptos-labs/ts-sdk': ^8.1.0
   pbkdf2: ^3.1.7
   sha.js: ^2.4.12
   devalue: ^5.3.2
@@ -74,8 +74,8 @@ importers:
         specifier: workspace:^
         version: link:../../packages/derived-wallet-solana
       '@aptos-labs/ts-sdk':
-        specifier: ^8.0.2
-        version: 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+        specifier: ^8.1.0
+        version: 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@aptos-labs/wallet-adapter-ant-design':
         specifier: workspace:*
         version: link:../../packages/wallet-adapter-ant-design
@@ -90,7 +90,7 @@ importers:
         version: link:../../packages/wallet-adapter-react
       '@aptos-labs/wallet-standard':
         specifier: ^3.0.0
-        version: 3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+        version: 3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
       '@radix-ui/react-collapsible':
         specifier: ^1.2.1
         version: 1.2.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -190,10 +190,10 @@ importers:
         version: link:../../packages/derived-wallet-sui
       '@aptos-labs/gas-station-client':
         specifier: ^3.0.0
-        version: 3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))
+        version: 3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))
       '@aptos-labs/ts-sdk':
-        specifier: ^8.0.2
-        version: 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+        specifier: ^8.1.0
+        version: 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@aptos-labs/wallet-adapter-core':
         specifier: workspace:*
         version: link:../../packages/wallet-adapter-core
@@ -205,7 +205,7 @@ importers:
         version: link:../../packages/wallet-adapter-react
       '@aptos-labs/wallet-standard':
         specifier: ^3.0.0
-        version: 3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+        version: 3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
       '@radix-ui/react-collapsible':
         specifier: ^1.2.1
         version: 1.2.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -317,16 +317,16 @@ importers:
         version: link:../derived-wallet-sui
       '@aptos-labs/gas-station-client':
         specifier: ^3.0.0
-        version: 3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))
+        version: 3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))
       '@aptos-labs/ts-sdk':
-        specifier: ^8.0.2
-        version: 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+        specifier: ^8.1.0
+        version: 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@aptos-labs/wallet-adapter-core':
         specifier: workspace:*
         version: link:../wallet-adapter-core
       '@aptos-labs/wallet-standard':
         specifier: ^3.0.0
-        version: 3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+        version: 3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
       '@mysten/sui':
         specifier: 3.0.1
         version: 3.0.1(typescript@7.0.2)
@@ -401,11 +401,11 @@ importers:
   packages/derived-wallet-base:
     dependencies:
       '@aptos-labs/ts-sdk':
-        specifier: ^8.0.2
-        version: 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+        specifier: ^8.1.0
+        version: 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@aptos-labs/wallet-standard':
         specifier: ^3.0.0
-        version: 3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+        version: 3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
     devDependencies:
       '@aptos-labs/wallet-adapter-tsconfig':
         specifier: workspace:*
@@ -429,11 +429,11 @@ importers:
         specifier: workspace:^
         version: link:../derived-wallet-base
       '@aptos-labs/ts-sdk':
-        specifier: ^8.0.2
-        version: 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+        specifier: ^8.1.0
+        version: 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@aptos-labs/wallet-standard':
         specifier: ^3.0.0
-        version: 3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+        version: 3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
       '@wallet-standard/app':
         specifier: ^1.1.1
         version: 1.1.1
@@ -472,11 +472,11 @@ importers:
         specifier: workspace:^
         version: link:../derived-wallet-base
       '@aptos-labs/ts-sdk':
-        specifier: ^8.0.2
-        version: 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+        specifier: ^8.1.0
+        version: 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@aptos-labs/wallet-standard':
         specifier: ^3.0.0
-        version: 3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+        version: 3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
       '@solana/wallet-adapter-base':
         specifier: ^0.9.28
         version: 0.9.28(@solana/web3.js@1.99.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@5.0.10))
@@ -522,13 +522,13 @@ importers:
         version: link:../derived-wallet-base
       '@aptos-labs/siwa':
         specifier: ^0.6.0
-        version: 0.6.0(@aptos-labs/derived-wallet-ethereum@1.1.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0))(@aptos-labs/derived-wallet-solana@1.1.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)(bs58@6.0.0)(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.0.2)(utf-8-validate@6.1.0))(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+        version: 0.6.0(@aptos-labs/derived-wallet-ethereum@packages+derived-wallet-ethereum)(@aptos-labs/derived-wallet-solana@packages+derived-wallet-solana)(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
       '@aptos-labs/ts-sdk':
-        specifier: ^8.0.2
-        version: 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+        specifier: ^8.1.0
+        version: 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@aptos-labs/wallet-standard':
         specifier: ^3.0.0
-        version: 3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+        version: 3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
       '@mysten/bcs':
         specifier: ^2.1.4
         version: 2.1.4
@@ -600,14 +600,14 @@ importers:
   packages/wallet-adapter-core:
     dependencies:
       '@aptos-labs/ts-sdk':
-        specifier: ^8.0.2
-        version: 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+        specifier: ^8.1.0
+        version: 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@aptos-labs/wallet-standard':
         specifier: ^3.0.0
-        version: 3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+        version: 3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
       '@petra-app/wallet-adapter-plugin':
         specifier: ^2.0.0
-        version: 2.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+        version: 2.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
       eventemitter3:
         specifier: ^5.0.4
         version: 5.0.4
@@ -792,40 +792,25 @@ packages:
     resolution: {integrity: sha512-QNr8OV3b6oZB+5LSh86wee9RbK+FAYCKh0wvu3epSf5JJnHezszpnAgtr3DJGBG6t00MJHaiu6VUbmujrl97iQ==}
     engines: {node: '>=22.0.0'}
 
-  '@aptos-labs/derived-wallet-base@1.1.0':
-    resolution: {integrity: sha512-I5dadwwB3xVKS0y2S3Ltr62ch67y8KyFJzglgIhlUCX1QFAObwKz0Jwb4/W52XfayV7urHCRU4j/qnyl5uW4FA==}
-    peerDependencies:
-      '@aptos-labs/ts-sdk': ^8.0.2
-
-  '@aptos-labs/derived-wallet-ethereum@1.1.0':
-    resolution: {integrity: sha512-zTFMSYr2RR4DgSGR6JMDgUSIhHQEB/rhbQGHmVQBaIqax/B2bwZQgKJpHGGMY/WC+J/hDzSZYKcXjTcbXGAxJA==}
-    peerDependencies:
-      '@aptos-labs/ts-sdk': ^8.0.2
-
-  '@aptos-labs/derived-wallet-solana@1.1.0':
-    resolution: {integrity: sha512-D+N45bASfR8bMx4HyONhh77zGbs13rcZr1LwoJ7aGfI/K4rJBDMydwWpvcYQMxgC6PX0+Oc3S6nQBHDDizNRcQ==}
-    peerDependencies:
-      '@aptos-labs/ts-sdk': ^8.0.2
-
   '@aptos-labs/gas-station-client@3.0.0':
     resolution: {integrity: sha512-3l3RPOrKL6Mpk6afipkRMZJ20iPfVMVqb+B8flHj6OuzCVmtcc+F8pV4iTg/31u+S573RxhP75BwUgcHEA5bLA==}
     peerDependencies:
-      '@aptos-labs/ts-sdk': ^8.0.2
+      '@aptos-labs/ts-sdk': ^8.1.0
 
   '@aptos-labs/siwa@0.6.0':
     resolution: {integrity: sha512-D+4IdZxvXO8ohi9VMQd17AHfejE8n30p3sShP/1+LDIbQWNZxP1JIMWyrmz1KQ017RPMly+jjI18nsIRb/XfFw==}
     peerDependencies:
       '@aptos-labs/derived-wallet-ethereum': '>=0.8.2'
       '@aptos-labs/derived-wallet-solana': '>=0.8.2'
-      '@aptos-labs/ts-sdk': ^8.0.2
+      '@aptos-labs/ts-sdk': ^8.1.0
     peerDependenciesMeta:
       '@aptos-labs/derived-wallet-ethereum':
         optional: true
       '@aptos-labs/derived-wallet-solana':
         optional: true
 
-  '@aptos-labs/ts-sdk@8.0.2':
-    resolution: {integrity: sha512-4v3Sd1OZ4gtgJkW3TwYIy/HylBxkOiuu8wR0Z5btjgIAOPy5gWkuQ3SQDa86fmkLWr7vzeRvfze2JOXPZvFp2A==}
+  '@aptos-labs/ts-sdk@8.1.0':
+    resolution: {integrity: sha512-1zXKHtY5L67SwfL8bi13kDNpk+9w6pV+QlLJwais0WeKYqw5wmhy1VFZhXZ17OgPyBwD1MemK3LuaxaXUJ+0qw==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@aptos-labs/aptos-cli': ^3.0.0
@@ -837,14 +822,14 @@ packages:
     resolution: {integrity: sha512-LNSYdgFLwH73LueHfRhBzZTFYg5klS6/lqR2x8+qkMC6WSg88qLpUQz3i/bUOpbrkR1ej050omXJ1JJyfb+N7w==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@aptos-labs/ts-sdk': ^8.0.2
+      '@aptos-labs/ts-sdk': ^8.1.0
       '@wallet-standard/core': ^1.0.3
 
   '@aptos-labs/wallet-standard@3.0.0':
     resolution: {integrity: sha512-vmEHpdRl0T6TeNVoj7EFmx9Jdpx2obM0bwiHifxyAijK9Yn2xREBA4Ytw4OpOAFJBdadJNhlQcnF0k8utDmLxA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@aptos-labs/ts-sdk': ^8.0.2
+      '@aptos-labs/ts-sdk': ^8.1.0
       '@wallet-standard/core': ^1.0.3
 
   '@babel/code-frame@7.29.7':
@@ -1855,7 +1840,7 @@ packages:
     resolution: {integrity: sha512-UlA3BPV+jXhK/gG08bwrcCmg3Mh9SWmjJuk/PVecoFcPMuaNJM58VMN2CpNNQ6lttLUWS5ol0RWRkHpntUPgig==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@aptos-labs/ts-sdk': ^8.0.2
+      '@aptos-labs/ts-sdk': ^8.1.0
 
   '@pnpm/deps.graph-sequencer@1100.0.1':
     resolution: {integrity: sha512-pOr5+q1fLYKwFN3LAJuGZEnfXDcQ73zqgDHMtGy+K+uIoUqyY+6MeDCWFwfu+4EFuq76I5EPFofoNAI+Bmmq4A==}
@@ -4656,9 +4641,11 @@ packages:
 
   rpc-websockets@7.11.2:
     resolution: {integrity: sha512-pL9r5N6AVHlMN/vT98+fcO+5+/UcPLf/4tq+WUaid/PPUGS/ttJ3y8e9IqmaWKtShNAysMSjkczuEA49NuV7UQ==}
+    deprecated: This version is deprecated. Please upgrade to rpc-websockets@10.
 
   rpc-websockets@9.3.9:
     resolution: {integrity: sha512-2iQDaTB4g5fDB2ihrTFSJSibCEuxaRi1q7qTW7ZO9/M5/TC+ToHA4D9/ffNLEbAoHNNrcdeP05oATNk44SKZXA==}
+    deprecated: This version is deprecated. Please upgrade to rpc-websockets@10.
 
   run-parallel@1.2.0:
     resolution: {integrity: sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==}
@@ -5173,69 +5160,22 @@ snapshots:
     dependencies:
       got: 15.1.0
 
-  '@aptos-labs/derived-wallet-base@1.1.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)':
+  '@aptos-labs/gas-station-client@3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))':
     dependencies:
-      '@aptos-labs/ts-sdk': 8.0.2(@aptos-labs/aptos-cli@3.0.1)
-      '@aptos-labs/wallet-standard': 2.0.1(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
-    transitivePeerDependencies:
-      - '@wallet-standard/core'
-    optional: true
+      '@aptos-labs/ts-sdk': 8.1.0(@aptos-labs/aptos-cli@3.0.1)
 
-  '@aptos-labs/derived-wallet-ethereum@1.1.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)':
+  '@aptos-labs/siwa@0.6.0(@aptos-labs/derived-wallet-ethereum@packages+derived-wallet-ethereum)(@aptos-labs/derived-wallet-solana@packages+derived-wallet-solana)(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)':
     dependencies:
-      '@aptos-labs/derived-wallet-base': 1.1.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
-      '@aptos-labs/ts-sdk': 8.0.2(@aptos-labs/aptos-cli@3.0.1)
-      '@aptos-labs/wallet-standard': 2.0.1(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
-      '@wallet-standard/app': 1.1.1
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
-      mipd: 0.0.7(typescript@7.0.2)
-      viem: 2.58.4(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)
-    transitivePeerDependencies:
-      - '@wallet-standard/core'
-      - bufferutil
-      - mppx
-      - typescript
-      - utf-8-validate
-      - zod
-    optional: true
-
-  '@aptos-labs/derived-wallet-solana@1.1.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)(bs58@6.0.0)(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.0.2)(utf-8-validate@6.1.0)':
-    dependencies:
-      '@aptos-labs/derived-wallet-base': 1.1.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
-      '@aptos-labs/ts-sdk': 8.0.2(@aptos-labs/aptos-cli@3.0.1)
-      '@aptos-labs/wallet-standard': 2.0.1(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
-      '@solana/wallet-adapter-base': 0.9.28(@solana/web3.js@1.99.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0))
-      '@solana/wallet-standard-util': 1.2.0(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.0.2)
-      '@solana/wallet-standard-wallet-adapter-base': 1.1.7(@solana/web3.js@1.99.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0))(bs58@6.0.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.0.2)
-      '@solana/web3.js': 1.99.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)
-      '@wallet-standard/app': 1.1.1
-      tweetnacl: 1.0.3
-    transitivePeerDependencies:
-      - '@wallet-standard/core'
-      - bs58
-      - bufferutil
-      - encoding
-      - fastestsmallesttextencoderdecoder
-      - typescript
-      - utf-8-validate
-    optional: true
-
-  '@aptos-labs/gas-station-client@3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))':
-    dependencies:
-      '@aptos-labs/ts-sdk': 8.0.2(@aptos-labs/aptos-cli@3.0.1)
-
-  '@aptos-labs/siwa@0.6.0(@aptos-labs/derived-wallet-ethereum@1.1.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0))(@aptos-labs/derived-wallet-solana@1.1.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)(bs58@6.0.0)(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.0.2)(utf-8-validate@6.1.0))(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)':
-    dependencies:
-      '@aptos-labs/ts-sdk': 8.0.2(@aptos-labs/aptos-cli@3.0.1)
-      '@aptos-labs/wallet-standard': 2.0.1(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+      '@aptos-labs/ts-sdk': 8.1.0(@aptos-labs/aptos-cli@3.0.1)
+      '@aptos-labs/wallet-standard': 2.0.1(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
       '@noble/hashes': 1.8.0
     optionalDependencies:
-      '@aptos-labs/derived-wallet-ethereum': 1.1.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)
-      '@aptos-labs/derived-wallet-solana': 1.1.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)(bs58@6.0.0)(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.0.2)(utf-8-validate@6.1.0)
+      '@aptos-labs/derived-wallet-ethereum': link:packages/derived-wallet-ethereum
+      '@aptos-labs/derived-wallet-solana': link:packages/derived-wallet-solana
     transitivePeerDependencies:
       - '@wallet-standard/core'
 
-  '@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1)':
+  '@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1)':
     dependencies:
       '@aptos-labs/aptos-client': 4.1.0
       '@noble/ciphers': 2.4.0
@@ -5251,14 +5191,14 @@ snapshots:
     optionalDependencies:
       '@aptos-labs/aptos-cli': 3.0.1
 
-  '@aptos-labs/wallet-standard@2.0.1(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)':
+  '@aptos-labs/wallet-standard@2.0.1(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)':
     dependencies:
-      '@aptos-labs/ts-sdk': 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+      '@aptos-labs/ts-sdk': 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@wallet-standard/core': 1.1.2
 
-  '@aptos-labs/wallet-standard@3.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)':
+  '@aptos-labs/wallet-standard@3.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)':
     dependencies:
-      '@aptos-labs/ts-sdk': 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+      '@aptos-labs/ts-sdk': 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@wallet-standard/core': 1.1.2
 
   '@babel/code-frame@7.29.7':
@@ -6619,10 +6559,10 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@petra-app/wallet-adapter-plugin@2.0.0(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)':
+  '@petra-app/wallet-adapter-plugin@2.0.0(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)':
     dependencies:
-      '@aptos-labs/ts-sdk': 8.0.2(@aptos-labs/aptos-cli@3.0.1)
-      '@aptos-labs/wallet-standard': 2.0.1(@aptos-labs/ts-sdk@8.0.2(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
+      '@aptos-labs/ts-sdk': 8.1.0(@aptos-labs/aptos-cli@3.0.1)
+      '@aptos-labs/wallet-standard': 2.0.1(@aptos-labs/ts-sdk@8.1.0(@aptos-labs/aptos-cli@3.0.1))(@wallet-standard/core@1.1.2)
     transitivePeerDependencies:
       - '@wallet-standard/core'
 
@@ -7731,15 +7671,6 @@ snapshots:
       '@wallet-standard/features': 1.1.1
       eventemitter3: 5.0.4
 
-  '@solana/wallet-adapter-base@0.9.28(@solana/web3.js@1.99.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0))':
-    dependencies:
-      '@solana/wallet-standard-features': 1.5.0
-      '@solana/web3.js': 1.99.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)
-      '@wallet-standard/base': 1.1.1
-      '@wallet-standard/features': 1.1.1
-      eventemitter3: 5.0.4
-    optional: true
-
   '@solana/wallet-standard-chains@1.1.2':
     dependencies:
       '@wallet-standard/base': 1.1.1
@@ -7774,23 +7705,6 @@ snapshots:
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
       - typescript
-
-  '@solana/wallet-standard-wallet-adapter-base@1.1.7(@solana/web3.js@1.99.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0))(bs58@6.0.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.0.2)':
-    dependencies:
-      '@solana/wallet-adapter-base': 0.9.28(@solana/web3.js@1.99.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0))
-      '@solana/wallet-standard-chains': 1.1.2
-      '@solana/wallet-standard-features': 1.5.0
-      '@solana/wallet-standard-util': 1.2.0(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.0.2)
-      '@solana/web3.js': 1.99.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)
-      '@wallet-standard/app': 1.1.1
-      '@wallet-standard/base': 1.1.1
-      '@wallet-standard/features': 1.1.1
-      '@wallet-standard/wallet': 1.1.1
-      bs58: 6.0.0
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-      - typescript
-    optional: true
 
   '@solana/web3.js@1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)':
     dependencies:
@@ -7837,30 +7751,6 @@ snapshots:
       - encoding
       - typescript
       - utf-8-validate
-
-  '@solana/web3.js@1.99.0(bufferutil@4.2.0)(typescript@7.0.2)(utf-8-validate@6.1.0)':
-    dependencies:
-      '@babel/runtime': 7.29.15
-      '@noble/curves': 1.9.7
-      '@noble/hashes': 1.8.0
-      '@solana/buffer-layout': 4.0.1
-      '@solana/codecs-numbers': 5.5.1(typescript@7.0.2)
-      agentkeepalive: 4.6.0
-      bn.js: 5.2.5
-      borsh: 0.7.0
-      bs58: 4.0.1
-      buffer: 6.0.3
-      fast-stable-stringify: 1.0.0
-      jayson: 5.0.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
-      node-fetch: 2.7.0
-      rpc-websockets: 9.3.9
-      superstruct: 2.0.2
-    transitivePeerDependencies:
-      - bufferutil
-      - encoding
-      - typescript
-      - utf-8-validate
-    optional: true
 
   '@stacks/common@7.7.0': {}
 
@@ -8191,7 +8081,7 @@ snapshots:
 
   '@wormhole-foundation/sdk-aptos-cctp@6.1.6(@aptos-labs/aptos-cli@3.0.1)(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
-      '@aptos-labs/ts-sdk': 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+      '@aptos-labs/ts-sdk': 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@wormhole-foundation/sdk-aptos': 6.1.6(@aptos-labs/aptos-cli@3.0.1)(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       '@wormhole-foundation/sdk-connect': 6.1.6(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
     transitivePeerDependencies:
@@ -8219,7 +8109,7 @@ snapshots:
 
   '@wormhole-foundation/sdk-aptos@6.1.6(@aptos-labs/aptos-cli@3.0.1)(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
-      '@aptos-labs/ts-sdk': 8.0.2(@aptos-labs/aptos-cli@3.0.1)
+      '@aptos-labs/ts-sdk': 8.1.0(@aptos-labs/aptos-cli@3.0.1)
       '@wormhole-foundation/sdk-connect': 6.1.6(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@aptos-labs/aptos-cli'
