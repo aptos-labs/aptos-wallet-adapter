@@ -14,7 +14,7 @@ import {
   EthereumChainIdToMainnetChain,
   EthereumChainIdToTestnetChain,
   GasStationApiKey,
-  WithdrawError,
+  isWithdrawError,
   WithdrawPhase,
 } from "@aptos-labs/cross-chain-core";
 import {
@@ -213,7 +213,7 @@ export function CCTPWithdraw({
 
       // If the Aptos burn succeeded but a later phase failed, preserve the
       // origin transaction ID so the user can verify the burn on-chain.
-      if (error instanceof WithdrawError) {
+      if (isWithdrawError(error)) {
         setTransferResponse({
           originChainTxnId: error.originChainTxnId,
           destinationChainTxnId: "",

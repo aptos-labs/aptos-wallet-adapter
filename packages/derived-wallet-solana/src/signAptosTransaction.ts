@@ -13,12 +13,11 @@ import {
   type MoveFunctionId,
   Serializer,
 } from "@aptos-labs/ts-sdk";
-import { WalletError } from "@solana/wallet-adapter-base";
 import { createSignInMessage } from "@solana/wallet-standard-util";
 import type { StandardWalletAdapter as SolanaWalletAdapter } from "@solana/wallet-standard-wallet-adapter-base";
 import type { PublicKey as SolanaPublicKey } from "@solana/web3.js";
 import { createSiwsEnvelopeForAptosTransaction } from "./createSiwsEnvelope";
-import { wrapSolanaUserResponse } from "./shared";
+import { isWalletError, wrapSolanaUserResponse } from "./shared";
 
 /**
  * A first byte of the signature that indicates the "message type", this is defined in the
@@ -64,8 +63,7 @@ export async function signAptosTransactionWithSolana(
     const signInResponse = await wrapSolanaUserResponse(
       Promise.resolve().then(() => solanaWallet.signIn!(siwsInput)),
     ).catch((error) => {
-      if (error instanceof WalletError || !solanaWallet.signMessage)
-        throw error;
+      if (isWalletError(error) || !solanaWallet.signMessage) throw error;
       return undefined;
     });
     if (signInResponse) {

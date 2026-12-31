@@ -3,13 +3,13 @@ import { AccountAddress } from "@aptos-labs/ts-sdk";
 
 import { AccountInfo } from "@aptos-labs/wallet-adapter-core";
 
-import { EIP1193DerivedWallet } from "@aptos-labs/derived-wallet-ethereum";
-import {
+import type { EIP1193DerivedWallet } from "@aptos-labs/derived-wallet-ethereum";
+import type {
   SolanaDerivedWallet,
   SolanaPublicKey,
 } from "@aptos-labs/derived-wallet-solana";
 import { AdapterWallet } from "@aptos-labs/wallet-adapter-react";
-import { SuiDerivedWallet, toHex } from "@aptos-labs/derived-wallet-sui";
+import { type SuiDerivedWallet, toHex } from "@aptos-labs/derived-wallet-sui";
 
 // Define the type for the origin wallet details
 export type OriginWalletDetails =
@@ -20,25 +20,28 @@ export type OriginWalletDetails =
   | AccountInfo
   | null;
 
+// Structural checks rather than `instanceof`: wallets can be created by a
+// different copy of the derived-wallet packages than the one imported here.
+
 // Define a function to check if a wallet is a Solana derived wallet
 export function isSolanaDerivedWallet(
   wallet: AdapterWallet,
 ): wallet is SolanaDerivedWallet {
-  return wallet instanceof SolanaDerivedWallet;
+  return "solanaWallet" in wallet && wallet.solanaWallet != null;
 }
 
 // Define a function to check if a wallet is an EIP1193 derived wallet
 export function isEIP1193DerivedWallet(
   wallet: AdapterWallet,
 ): wallet is EIP1193DerivedWallet {
-  return wallet instanceof EIP1193DerivedWallet;
+  return "eip1193Provider" in wallet && wallet.eip1193Provider != null;
 }
 
 // Define a function to check if a wallet is a Sui derived wallet
 export function isSuiDerivedWallet(
   wallet: AdapterWallet,
 ): wallet is SuiDerivedWallet {
-  return wallet instanceof SuiDerivedWallet;
+  return "suiWallet" in wallet && wallet.suiWallet != null;
 }
 
 // Define specific return types based on wallet type

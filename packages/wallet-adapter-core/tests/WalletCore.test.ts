@@ -1,6 +1,14 @@
-import { Network } from "@aptos-labs/ts-sdk";
+import {
+  AccountAddress,
+  AccountAuthenticatorEd25519,
+  Ed25519PrivateKey,
+  Ed25519PublicKey,
+  Network,
+} from "@aptos-labs/ts-sdk";
+import { AccountInfo } from "@aptos-labs/wallet-standard";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { WalletCore } from "../src/WalletCore";
+import { foreign } from "./mocks/foreign";
 import { createMockWallet, TEST_ACCOUNT, TEST_NETWORK } from "./mocks/wallet";
 
 // Mock getAptosWallets to return our mock wallets
@@ -265,6 +273,27 @@ describe("WalletCore", () => {
       const result = await walletCore.connect("NonExistentWallet");
       expect(result).toBeUndefined();
     });
+
+    it("emits the normalized account on connect", async () => {
+      const privateKey = new Ed25519PrivateKey(new Uint8Array(32).fill(7));
+      const foreignAccount = new AccountInfo({
+        address: foreign(AccountAddress.from("0x1")),
+        publicKey: foreign(privateKey.publicKey()),
+      });
+      const listener = vi.fn();
+      walletCore.on("connect", listener);
+
+      await (walletCore as any).connectWallet(createMockWallet(), async () => ({
+        account: foreignAccount,
+        output: undefined,
+      }));
+
+      expect(listener).toHaveBeenCalledTimes(1);
+      const emitted = listener.mock.calls[0][0];
+      expect(emitted).toBe(walletCore.account);
+      expect(emitted.address).toBeInstanceOf(AccountAddress);
+      expect(emitted.publicKey).toBeInstanceOf(Ed25519PublicKey);
+    });
   });
 
   describe("disconnect", () => {
@@ -298,6 +327,34 @@ describe("WalletCore", () => {
       await expect(
         walletCore.signTransaction({ transactionOrPayload: {} as any }),
       ).rejects.toThrow();
+    });
+
+    it("rebuilds an authenticator created by the wallet's own ts-sdk copy", async () => {
+      const privateKey = new Ed25519PrivateKey(new Uint8Array(32).fill(7));
+      const authenticator = new AccountAuthenticatorEd25519(
+        privateKey.publicKey(),
+        privateKey.sign(new Uint8Array([1])),
+      );
+      const wallet = createMockWallet();
+      vi.mocked(
+        wallet.features["aptos:signTransaction"].signTransaction,
+      ).mockResolvedValue({
+        status: "Approved",
+        args: foreign(authenticator),
+      } as any);
+      walletCore.setWallet(wallet);
+      walletCore.setAccount(TEST_ACCOUNT);
+
+      const result = await walletCore.signTransaction({
+        transactionOrPayload: {
+          rawTransaction: { bcsToBytes: () => new Uint8Array() },
+        } as any,
+      });
+
+      expect(result.authenticator).toBeInstanceOf(AccountAuthenticatorEd25519);
+      expect(result.authenticator.bcsToBytes()).toEqual(
+        authenticator.bcsToBytes(),
+      );
     });
   });
 

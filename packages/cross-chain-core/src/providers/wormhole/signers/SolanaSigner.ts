@@ -4,12 +4,12 @@
  * and resending the transaction if it hasn't been confirmed after the specified interval.
  */
 
-import { SolanaDerivedWallet } from "@aptos-labs/derived-wallet-solana";
+import type { SolanaDerivedWallet } from "@aptos-labs/derived-wallet-solana";
 import type { AdapterWallet } from "@aptos-labs/wallet-adapter-core";
 import {
   type ConfirmOptions,
   Connection,
-  Transaction,
+  type Transaction,
   type VersionedTransaction,
 } from "@solana/web3.js";
 import type { Network } from "@wormhole-foundation/sdk";
@@ -36,7 +36,9 @@ export async function signAndSendTransaction(
   options?: ConfirmOptions,
   crossChainCore?: CrossChainCore,
 ) {
-  if (!wallet || !(wallet instanceof SolanaDerivedWallet)) {
+  // Structural check rather than `instanceof SolanaDerivedWallet`: the dapp may
+  // construct the wallet from a different copy of `@aptos-labs/derived-wallet-solana`.
+  if (!isSolanaDerivedWallet(wallet)) {
     throw new Error("Invalid wallet type or missing Solana wallet");
   }
 
@@ -72,8 +74,14 @@ export async function signAndSendTransaction(
 
   // Order matters. Phantom's Lighthouse security requires wallet to sign first,
   // then additional signers sign afterward
-  if (request.transaction.signers && tx instanceof Transaction) {
-    tx.partialSign(...request.transaction.signers);
+  // Legacy `Transaction` has `partialSign`; `VersionedTransaction` does not.
+  // Avoid `instanceof Transaction`: the wallet adapter may return a transaction
+  // built by a different copy of `@solana/web3.js`.
+  if (
+    request.transaction.signers &&
+    typeof (tx as Partial<Transaction>).partialSign === "function"
+  ) {
+    (tx as Transaction).partialSign(...request.transaction.signers);
   }
 
   const serializedTx = tx.serialize();
@@ -118,4 +126,16 @@ export async function setPriorityFeeInstructions(
   );
 
   return unsignedTx;
+}
+
+function isSolanaDerivedWallet(
+  wallet: AdapterWallet | undefined,
+): wallet is SolanaDerivedWallet {
+  return (
+    typeof wallet === "object" &&
+    wallet !== null &&
+    "solanaWallet" in wallet &&
+    typeof wallet.solanaWallet === "object" &&
+    wallet.solanaWallet !== null
+  );
 }

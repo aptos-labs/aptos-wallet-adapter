@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { TransferError, WithdrawError } from "../src/providers/wormhole/types";
+import {
+  isTransferError,
+  isWithdrawError,
+  TransferError,
+  WithdrawError,
+} from "../src/providers/wormhole/types";
 
 describe("TransferError", () => {
   it("should create an error with message and originChainTxnId", () => {
@@ -39,5 +44,36 @@ describe("TransferError", () => {
     const error = new TransferError("Claim failed", "");
 
     expect(error.originChainTxnId).toBe("");
+  });
+});
+
+describe("isTransferError / isWithdrawError", () => {
+  it("accept real instances", () => {
+    expect(isTransferError(new TransferError("x", "0x1"))).toBe(true);
+    expect(isWithdrawError(new WithdrawError("x", "0x1", "claiming"))).toBe(
+      true,
+    );
+  });
+
+  it("accept errors from another copy of the package", () => {
+    const foreignTransfer = Object.assign(new Error("x"), {
+      name: "TransferError",
+      originChainTxnId: "0x1",
+    });
+    const foreignWithdraw = Object.assign(new Error("x"), {
+      name: "WithdrawError",
+      originChainTxnId: "0x1",
+      phase: "claiming",
+    });
+    expect(foreignTransfer).not.toBeInstanceOf(TransferError);
+    expect(isTransferError(foreignTransfer)).toBe(true);
+    expect(isWithdrawError(foreignWithdraw)).toBe(true);
+  });
+
+  it("reject unrelated values", () => {
+    expect(isTransferError(new Error("x"))).toBe(false);
+    expect(isWithdrawError(new TransferError("x", "0x1"))).toBe(false);
+    expect(isTransferError({ name: "TransferError" })).toBe(false);
+    expect(isWithdrawError(undefined)).toBe(false);
   });
 });

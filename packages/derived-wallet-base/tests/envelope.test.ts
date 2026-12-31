@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   createStructuredMessageStatement,
   getChainName,
+  getEntryFunctionName,
 } from "../src/envelope";
 
 describe("envelope", () => {
@@ -80,6 +81,26 @@ describe("envelope", () => {
       expect(statement).toBe(
         "To sign the following message on Aptos blockchain (custom network: 12345): Test",
       );
+    });
+  });
+  describe("getEntryFunctionName", () => {
+    it("handles entry function payloads structurally (e.g. from another ts-sdk copy)", () => {
+      const payload = {
+        entryFunction: {
+          module_name: {
+            address: { toString: () => "0x1" },
+            name: { identifier: "aptos_account" },
+          },
+          function_name: { identifier: "transfer" },
+        },
+      };
+      expect(getEntryFunctionName(payload as any)).toBe(
+        "0x1::aptos_account::transfer",
+      );
+    });
+
+    it("returns undefined for non-entry-function payloads", () => {
+      expect(getEntryFunctionName({ script: {} } as any)).toBeUndefined();
     });
   });
 });

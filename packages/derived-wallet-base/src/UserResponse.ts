@@ -34,7 +34,17 @@ export function mapUserResponse<Src, Dst>(
     return makeUserRejection();
   }
   const mappedResponse = mapFn(response.args);
-  return mappedResponse instanceof Promise
-    ? mappedResponse.then((args) => makeUserApproval(args))
+  // Check for a thenable rather than `instanceof Promise`, which misses
+  // promises from other realms and non-native promise implementations.
+  return isPromiseLike(mappedResponse)
+    ? Promise.resolve(mappedResponse).then((args) => makeUserApproval(args))
     : makeUserApproval(mappedResponse);
+}
+
+function isPromiseLike<T>(value: unknown): value is PromiseLike<T> {
+  return (
+    (typeof value === "object" || typeof value === "function") &&
+    value !== null &&
+    typeof (value as { then?: unknown }).then === "function"
+  );
 }
